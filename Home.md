@@ -61,7 +61,7 @@ private class CustomHtmlFormatter : CommonMark.Formatters.HtmlFormatter
             {
                 this.Write("<a target=\"_blank\" href=\"");
                 this.WriteEncodedUrl(inline.TargetUrl);
-                this.Write(">");
+                this.Write("\">");
             }
 
             // note that isOpening and isClosing can be true at the same time
