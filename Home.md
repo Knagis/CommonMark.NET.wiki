@@ -1,22 +1,22 @@
-# Extensibility
+# 
 
 ## `Block.AsEnumerable()`
 
-Provides an easy solution to visit every node of the parsed markdown document and perform simple modifications.
+ an easy solution  visit every node of the  markdown document and perform simple modifications.
 
 ~~~C#
-// parse markdown into document structure
+//  markdown into document structure
 var document = CommonMarkConverter.Parse("[click this link](~/hello)");
 
 // walk the document node tree
 foreach (var node in document.AsEnumerable())
 {
     if (
-        // start and end of each node may be visited separately
+        // start and end of each node may be  
         node.IsOpening
-        // blocks are elemets like paragraphs and lists, inlines are
-        // elements like emphasis, links, images.
-        && node.Inline != null 
+        // blocks are  like  and lists,  are
+        // elements like , links, images.
+        && node.Inline != 
         && node.Inline.Tag == InlineTag.Link)
     {
         if (node.Inline.TargetUrl.StartsWith("~"))
@@ -33,15 +33,15 @@ using (var writer = new System.IO.StringWriter())
 }
 ~~~
 
-## `HtmlFormatter`
+## ``
 
-Provides methods to override the default HTML output by replacing only the parts needed.
+ methods  override the default HTML output by  only the parts needed.
 
 ~~~C#
-private class CustomHtmlFormatter : CommonMark.Formatters.HtmlFormatter
+private class CustomHtmlFCommonMark.Formatters.HtmlFormatter
 {
-    public CustomHtmlFormatter(System.IO.TextWriter target, CommonMarkSettings settings)
-        : base(target, settings)
+    public (System.IO.TextWriter target, 
+        : base(target, )
     {
     }
 
@@ -73,15 +73,15 @@ private class CustomHtmlFormatter : CommonMark.Formatters.HtmlFormatter
         else
         {
             // in all other cases the default implementation will output the correct HTML
-            base.WriteInline(inline, isOpening, isClosing, out ignoreChildNodes);
+            base.WriteInline(inline, , , out );
         }
     }
 }
 
-// set the default HTML formatter for all future conversions
+// set the default HTML  for all future 
 CommonMarkSettings.Default.OutputDelegate =
-    (doc, output, settings) =>
-    new CustomHtmlFormatter(output, settings).WriteDocument(doc);
+    (doc, output, ) =>
+    new (output, ).(doc);
 
 var html = CommonMarkConverter.Convert("[click **this** link](~/hello)");
 ~~~
